@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="
+           http://www.springframework.org/schema/beans
+           https://www.springframework.org/schema/beans/spring-beans.xsd">
+
+	<bean id="student"
+		class="com.prakhar.springcore.beanreference.Student">
+
+		<property name="data">
+			<list>
+				<value>Prakhar</value>
+				<value>Nirmal</value>
+				<value>Raj</value>
+				<value>Mohit</value>
+			</list>
+		</property>
+	</bean>
+	
+	<bean id="course" class="com.prakhar.springcore.beanreference.Course">
+	  <property name="courseName">
+	    <set>
+	     <value>JAVA</value>
+	     <value>PYTHON</value>
+	     <value>CSS</value>
+	    </set>
+	  </property>
+	</bean>
+	
+	<!-- Map<Course, Duration> value; -->
+	<bean id="duration" class="com.prakhar.springcore.beanreference.Duration">
+	 <property name="value">
+	  <map>
+	   <entry key="java" value="1"></entry>
+	   <entry key="python" value="3"></entry>
+	   <entry key="GenAI" value="4"></entry>
+	  </map>
+	 </property>
+	</bean>
+	
+	<bean id="courseDetails" class="com.prakhar.springcore.beanreference.CourseDetails">
+	  <property name="duration">
+	   <list>
+	     <ref bean="duration"/>
+	   </list>
+	  </property>
+	  <property name="details">
+	   <map>
+	    <entry key-ref="student" value-ref="course"></entry>
+	   </map>
+	  </property>
+	</bean>
+
+
+</beans>
